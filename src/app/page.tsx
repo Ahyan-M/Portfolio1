@@ -2,6 +2,7 @@ import { Hero } from "@/components/sections/Hero";
 import { MarqueeDivider } from "@/components/sections/MarqueeDivider";
 import { About } from "@/components/sections/About";
 import { ExperienceSection } from "@/components/sections/Experience";
+import { Education } from "@/components/sections/Education";
 import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
 import { Certificates } from "@/components/sections/Certificates";
@@ -14,6 +15,7 @@ export default function Home() {
       <MarqueeDivider />
       <About />
       <ExperienceSection />
+      <Education />
       <Skills />
       <Projects />
       <Certificates />

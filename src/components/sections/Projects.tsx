@@ -95,8 +95,10 @@ function FeaturedProjectRow({
             {project.title}
           </h3>
 
-          {project.location && (
-            <p className="mt-2 font-mono text-xs text-muted">{project.location}</p>
+          {(project.location || project.period) && (
+            <p className="mt-2 font-mono text-xs text-muted">
+              {[project.location, project.period].filter(Boolean).join(" · ")}
+            </p>
           )}
 
           <p className="mt-4 max-w-lg leading-relaxed text-muted">
@@ -147,9 +149,9 @@ export function Projects() {
     >
       <div className="mx-auto max-w-content">
         <SectionHeading
-          eyebrow="04 — Projects"
-          title="Selected work"
-          description="From co-founding a product to transit analytics and machine learning — projects that reflect how I think and build."
+          eyebrow="05 — Projects"
+          title="Selected data projects"
+          description="A few ways I explore data, find patterns, and turn results into useful insights."
           id="projects-heading"
         />
 

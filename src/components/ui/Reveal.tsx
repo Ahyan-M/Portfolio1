@@ -21,12 +21,13 @@ export function Reveal({
   return (
     <motion.div
       className={cn(className)}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: reduced ? 0 : 0 }}
+      initial={reduced ? false : { opacity: 0, y }}
+      animate={reduced ? { opacity: 1, y: 0 } : undefined}
+      whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-8%" }}
       transition={{
-        duration: reduced ? 0.3 : 0.5,
-        delay,
+        duration: reduced ? 0 : 0.5,
+        delay: reduced ? 0 : delay,
         ease: easeOut,
       }}
       {...props}
@@ -52,8 +53,9 @@ export function StaggerContainer({
   return (
     <motion.div
       className={cn(className)}
-      initial="hidden"
-      whileInView="visible"
+      initial={reduced ? false : "hidden"}
+      animate={reduced ? "visible" : undefined}
+      whileInView={reduced ? undefined : "visible"}
       viewport={{ once: true, margin: "-8%" }}
       variants={{
         hidden: {},
@@ -86,7 +88,7 @@ export function StaggerItem({
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: reduced ? 0.3 : 0.45, ease: easeOut },
+          transition: { duration: reduced ? 0 : 0.45, ease: easeOut },
         },
       }}
     >

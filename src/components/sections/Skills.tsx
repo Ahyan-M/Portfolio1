@@ -12,8 +12,8 @@ export function Skills() {
     >
       <div className="mx-auto max-w-content">
         <SectionHeading
-          eyebrow="03 — Tools"
-          title="Tools I use"
+          eyebrow="04 — Analytics toolkit"
+          title="How I work with data"
           id="skills-heading"
         />
 

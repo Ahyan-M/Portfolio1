@@ -79,9 +79,9 @@ export function Hero() {
 
       <div className="relative mx-auto w-full max-w-content">
         <motion.p
-          initial={{ opacity: 0, x: -12 }}
+          initial={reduced ? false : { opacity: 0, x: -12 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.1, ease: easeOut }}
+          transition={{ duration: reduced ? 0 : 0.5, delay: reduced ? 0 : 0.1, ease: easeOut }}
           className="eyebrow mb-6 text-accent"
         >
           Portfolio · 2026
@@ -101,18 +101,18 @@ export function Hero() {
         </h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={reduced ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.55, ease: easeOut }}
+          transition={{ duration: reduced ? 0 : 0.5, delay: reduced ? 0 : 0.55, ease: easeOut }}
           className="mt-8 max-w-xl text-lg leading-relaxed text-muted md:text-xl"
         >
           {siteConfig.tagline}
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={reduced ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.7, ease: easeOut }}
+          transition={{ duration: reduced ? 0 : 0.5, delay: reduced ? 0 : 0.7, ease: easeOut }}
           className="mt-10 flex flex-wrap gap-4"
         >
           <MagneticWrapper>
@@ -124,8 +124,8 @@ export function Hero() {
             </Button>
           </MagneticWrapper>
           <MagneticWrapper>
-            <Button href={siteConfig.resume} variant="ghost">
-              Resume
+            <Button href={siteConfig.resume} download variant="ghost">
+              Download Resume
             </Button>
           </MagneticWrapper>
         </motion.div>

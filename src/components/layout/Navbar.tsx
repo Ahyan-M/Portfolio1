@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { navLinks } from "@/data/site";
 import { UnderlineLink } from "@/components/ui/UnderlineLink";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { cn } from "@/lib/utils";
 
@@ -84,7 +83,6 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <ThemeToggle />
           <button
             type="button"
             className="cursor-hover flex flex-col gap-1.5 lg:hidden"

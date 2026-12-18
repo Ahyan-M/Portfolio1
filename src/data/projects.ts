@@ -19,28 +19,30 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: "tailrd",
-    title: "Tailrd",
-    role: "Co-Founder",
+    id: "resume-optimization",
+    title: "AI Resume Optimization App",
+    location: "Oshawa, Ontario · Personal Project",
+    period: "Mar 2025 — Aug 2025",
     description:
-      "Co-founded and built a Flask-based resume optimization tool that extracts technical keywords from job descriptions and automatically enhances resumes to improve ATS compatibility.",
-    tags: ["JavaScript", "Tailwind", "React", "Flask", "Python"],
+      "Built a full-stack AI resume optimization platform with ATS scoring and keyword matching, improving match accuracy by up to 30% for 20 active users. Flask APIs used parallel processing, retries, and circuit breakers to handle 10 concurrent optimizations in an average of 2.5 seconds. Supabase supported authentication and job tracking, while the responsive React and Tailwind interface connected users to real-time dashboards and stored job data with 99% uptime.",
+    tags: ["Python", "Flask", "React", "Tailwind CSS", "Supabase"],
     github: "https://github.com/Ahyan-M/Tailrd",
     demo: "https://tailrd.vercel.app",
     featured: true,
     color: "#B6512F",
     image: "/projects/tailrd-logo.png",
-    imageAlt: "Tailrd logo",
+    imageAlt: "AI Resume Optimization App logo",
     imageFit: "contain",
     imageBg: "#FFFFFF",
   },
   {
     id: "metrolinx",
     title: "Metrolinx Transit Analytics Dashboard",
+    period: "Mar 2026 — May 2026",
     location: "Oshawa, Ontario · Personal Project",
     description:
-      "Built an end-to-end transit analytics pipeline using Python, PostgreSQL, and Power BI to process and analyze over 1.1 million GO Transit train and bus records from GTFS datasets and public transit APIs.",
-    tags: ["Python", "PostgreSQL", "Power BI", "pandas", "SQL", "GTFS"],
+      "Processed over 1.1 million GO Transit records from GTFS datasets and public APIs. Built pandas ETL workflows with Python and PostgreSQL for data cleaning, temporal feature engineering, and route-level aggregation, then analyzed operational performance in Power BI. Documented business rules and system flows and used SQL and Excel to develop insights and recommendations.",
+    tags: ["Python", "PostgreSQL", "Power BI", "pandas", "SQL", "Excel", "GTFS"],
     github: "https://github.com/Ahyan-M/Metrolinx-Project",
     featured: true,
     color: "#3D6B4F",
@@ -51,26 +53,18 @@ export const projects: Project[] = [
   },
   {
     id: "soccer-predictor",
-    title: "Soccer Match Predictor",
+    title: "Machine Learning Model",
+    location: "Oshawa, Ontario · Personal Project",
+    period: "Jan 2025 — Apr 2025",
     description:
-      "ML model predicting Premier League outcomes at 68% accuracy using logistic regression and feature engineering.",
-    tags: ["Python", "Jupyter", "Scikit-learn", "pandas", "NumPy"],
+      "Built a logistic regression model to predict Premier League outcomes, achieving 68% accuracy. Engineered features and evaluated results with confusion matrices, improving predictive power by 15%.",
+    tags: ["Python", "NumPy", "pandas", "scikit-learn"],
     github: "https://github.com/Ahyan-M/Soccer-Match-Predictor",
     featured: true,
     color: "#2C4A6E",
     image: "/projects/soccer.png",
     imageAlt: "Soccer balls on a stadium pitch — Soccer Match Predictor project",
     imageFit: "cover",
-  },
-  {
-    id: "movie-recommender",
-    title: "Movie Recommendation System",
-    description:
-      "Content-based recommendation system using NLP and cosine similarity on cast, crew, and genre metadata.",
-    tags: ["Python", "Jupyter", "Scikit-learn", "pandas", "NumPy"],
-    github: "https://github.com/Ahyan-M/Movie-Recommendation-System",
-    featured: false,
-    color: "#3D5A4C",
   },
 ];
 

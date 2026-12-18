@@ -20,7 +20,7 @@ export function Certificates() {
     >
       <div className="mx-auto max-w-content">
         <SectionHeading
-          eyebrow="05 — Certificates"
+          eyebrow="06 — Certificates"
           title="Learning & credentials"
           description="Click any credential to view the certificate image."
           id="certificates-heading"

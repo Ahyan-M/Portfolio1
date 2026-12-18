@@ -13,16 +13,6 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.dark {
-  --canvas: 12 12 10;
-  --surface: 22 21 20;
-  --ink: 242 240 235;
-  --muted: 154 150 141;
-  --border: 42 40 36;
-  --accent: 212 101 63;
-  --grain-opacity: 0.06;
-}
-
 @layer base {
   html {
     scroll-behavior: auto;

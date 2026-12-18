@@ -1,21 +1,22 @@
 export const skillCategories = [
   {
-    title: "Programming",
-    items: ["Java", "Python", "C++", "JavaScript", "HTML", "CSS", "Git"],
-  },
-  {
-    title: "Tools",
+    title: "Languages & Analytics",
     items: [
-      "PyCharm",
-      "Jupyter",
-      "VS Code",
-      "scikit-learn",
-      "pandas",
-      "NumPy",
+      "SQL",
+      "Python",
+      "Power BI",
+      "Java",
+      "C++",
+      "JavaScript",
+      "HTML/CSS",
     ],
   },
   {
-    title: "Frameworks",
-    items: ["React", "Node.js", "Django", "Flask", "Tkinter"],
+    title: "Business & Productivity",
+    items: ["Microsoft Office", "Excel", "Visio", "Jira", "Confluence", "Git"],
+  },
+  {
+    title: "Tools & Frameworks",
+    items: ["pandas", "scikit-learn", "React", "Flask", "Tailwind CSS"],
   },
 ];

@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Ahyan Mehta Portfolio",
   description:
-    "Portfolio of Ahyan Mehta, a Computer Science student and full stack developer building innovative web solutions.",
+    "Portfolio of Ahyan Mehta, a data analyst turning data into clear insights and sharing a little life beyond the dashboards.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ahyan Mehta Portfolio",
     description:
-      "Building innovative web solutions with modern technologies and creative problem-solving.",
+      "Data analysis, personal projects, and a little life beyond the dashboards.",
     type: "website",
   },
 };
@@ -49,8 +49,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${fraunces.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
+      className={`${fraunces.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      style={{ colorScheme: "light" }}
     >
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />

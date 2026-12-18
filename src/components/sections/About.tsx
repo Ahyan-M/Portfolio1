@@ -1,7 +1,167 @@
-import { aboutBio, stats } from "@/data/site";
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
+import { aboutBio } from "@/data/site";
+import {
+  photoDumpSets,
+  spotifyPlaylistEmbedUrl,
+  spotifyPlaylistUrl,
+} from "@/data/personal";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CountUp } from "@/components/ui/CountUp";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+
+function PhotoDump() {
+  const [activeSetIndex, setActiveSetIndex] = useState(0);
+  const [frontPhotoId, setFrontPhotoId] = useState("photo-02");
+  const reduced = usePrefersReducedMotion();
+  const activeSet = photoDumpSets[activeSetIndex];
+
+  const showNextSet = () => {
+    const nextIndex = (activeSetIndex + 1) % photoDumpSets.length;
+    setActiveSetIndex(nextIndex);
+    setFrontPhotoId(photoDumpSets[nextIndex].photos[1].id);
+  };
+
+  return (
+    <div className="mx-auto w-full max-w-[360px]">
+      <div className="flex items-center justify-between">
+        <p className="eyebrow">Photo dump</p>
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-[0.65rem] text-muted">
+            {String(activeSetIndex + 1).padStart(2, "0")} /{" "}
+            {String(photoDumpSets.length).padStart(2, "0")}
+          </span>
+          <button
+            type="button"
+            onClick={showNextSet}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-lg text-ink transition-colors hover:border-accent hover:text-accent"
+            aria-label="Shuffle to the next three photos"
+          >
+            ↻
+          </button>
+        </div>
+      </div>
+
+      <div
+        className="relative mt-4 h-[310px] w-full"
+        role="group"
+        aria-label={`Photo dump set ${activeSetIndex + 1} of ${photoDumpSets.length}`}
+      >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeSetIndex}
+            className="absolute inset-0"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 18, rotate: 3 }}
+            transition={{ duration: reduced ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {activeSet.photos.map((photo, index) => {
+              const isFront = photo.id === frontPhotoId;
+
+              return (
+                <motion.button
+                  key={photo.id}
+                  type="button"
+                  onClick={() => setFrontPhotoId(photo.id)}
+                  aria-label={
+                    isFront
+                      ? `Photo ${activeSetIndex * 3 + index + 1}`
+                      : `Bring photo ${activeSetIndex * 3 + index + 1} to the front`
+                  }
+                  className="absolute rounded-sm border border-white/90 bg-white p-2 pb-7 text-left shadow-[0_8px_24px_rgba(38,32,24,0.16)] focus-visible:z-30"
+                  style={{
+                    left: `${photo.left}%`,
+                    top: `${photo.top}px`,
+                    width: "44%",
+                    zIndex: isFront ? 20 : index + 1,
+                  }}
+                  initial={{
+                    opacity: 0,
+                    y: reduced ? 0 : 14 + index * 6,
+                    rotate: photo.rotation - (reduced ? 0 : 4),
+                  }}
+                  animate={{
+                    opacity: 1,
+                    y: isFront ? -4 : 0,
+                    rotate: photo.rotation,
+                    scale: isFront ? 1.025 : 1,
+                  }}
+                  exit={{
+                    opacity: 0,
+                    y: reduced ? 0 : 22,
+                    rotate: photo.rotation + 8,
+                  }}
+                  transition={{
+                    duration: reduced ? 0 : 0.36,
+                    delay: reduced ? 0 : index * 0.045,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  {photo.image ? (
+                    <Image
+                      src={photo.image}
+                      alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
+                      sizes="(max-width: 768px) 42vw, 160px"
+                      className="block h-auto w-full object-contain"
+                    />
+                  ) : (
+                    <div
+                      className="flex w-full items-center justify-center font-mono text-[0.6rem] uppercase tracking-[0.18em] text-ink/55"
+                      style={{
+                        aspectRatio: `${photo.width} / ${photo.height}`,
+                        backgroundColor: photo.color,
+                      }}
+                    >
+                      Photo {String(activeSetIndex * 3 + index + 1).padStart(2, "0")}
+                    </div>
+                  )}
+                  <span
+                    className="absolute bottom-2 left-2 right-2 text-center font-mono text-[0.55rem] uppercase tracking-[0.16em] text-muted"
+                    aria-hidden
+                  >
+                    A little moment
+                  </span>
+                </motion.button>
+              );
+            })}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+function SpotifyCard() {
+  return (
+    <div className="mt-12 max-w-[320px] rounded-[1.5rem] border border-border bg-[#f0eeea] p-3">
+      <iframe
+        title="Ahyan's Spotify playlist"
+        src={spotifyPlaylistEmbedUrl}
+        width="100%"
+        height="352"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        className="block rounded-[1.1rem]"
+      />
+      <div className="px-2 pb-1 pt-3 text-right">
+        <a
+          href={spotifyPlaylistUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-mono text-[0.62rem] uppercase tracking-wider text-muted underline decoration-border underline-offset-4 transition-colors hover:text-accent"
+        >
+          Open playlist in Spotify
+        </a>
+      </div>
+    </div>
+  );
+}
 
 export function About() {
   return (
@@ -10,31 +170,32 @@ export function About() {
       className="bg-surface section-padding"
       aria-labelledby="about-heading"
     >
-      <div className="mx-auto grid max-w-content gap-16 lg:grid-cols-[1.2fr_0.8fr] lg:gap-24">
-        <div>
-          <SectionHeading
-            eyebrow="01 — About"
-            title="Developer with a builder&apos;s mindset"
-            id="about-heading"
-          />
-          <Reveal delay={0.1}>
-            <p className="mt-8 text-lg leading-relaxed text-muted">{aboutBio}</p>
-          </Reveal>
-        </div>
+      <div className="mx-auto max-w-content">
+        <SectionHeading
+          eyebrow="01 — A little about me"
+          title="A little beyond the spreadsheets"
+          id="about-heading"
+        />
 
-        <div className="flex flex-col justify-center gap-10 border-t border-border pt-10 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0">
-          {stats.map((stat, i) => (
-            <Reveal key={stat.label} delay={0.08 * i}>
-              <div className="group transition-transform duration-300 ease-out hover:translate-x-1">
-                <p className="font-display text-5xl font-semibold text-accent md:text-6xl">
-                  <CountUp value={stat.value} suffix={stat.suffix} />
-                </p>
-                <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-muted">
-                  {stat.label}
-                </p>
-              </div>
+        <div className="mt-14 grid items-center gap-14 lg:grid-cols-[1fr_0.85fr] lg:gap-20">
+          <div>
+            <Reveal delay={0.1}>
+              <p className="max-w-xl text-lg leading-relaxed text-muted">
+                {aboutBio}
+              </p>
+              <p className="mt-6 font-display text-2xl italic leading-snug text-ink md:text-3xl">
+                “Always up for a game, a new challenge, and a good conversation.”
+              </p>
             </Reveal>
-          ))}
+
+            <Reveal delay={0.18}>
+              <SpotifyCard />
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.12} y={24}>
+            <PhotoDump />
+          </Reveal>
         </div>
       </div>
     </section>

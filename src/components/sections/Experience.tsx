@@ -26,7 +26,7 @@ function CompanyLogo({ exp }: { exp: Experience }) {
           alt={exp.logoAlt ?? `${exp.company} logo`}
           width={44}
           height={44}
-          className="h-7 w-7 object-contain"
+          className="h-full w-full object-contain p-1"
         />
       </div>
     );
@@ -48,7 +48,7 @@ function TimelineItem({
   isLast: boolean;
   index: number;
 }) {
-  const isIncoming = !!exp.status;
+  const isIncoming = exp.status === "Incoming";
 
   return (
     <StaggerItem>
@@ -103,37 +103,47 @@ function TimelineItem({
 
               <p className="mt-1 font-sans text-base text-muted">
                 {exp.company}
-                <span className="mx-2 text-border">·</span>
-                {exp.type}
+                {exp.type && (
+                  <>
+                    <span className="mx-2 text-border">·</span>
+                    {exp.type}
+                  </>
+                )}
               </p>
 
-              <p className="mt-1 font-mono text-xs text-muted">
-                {exp.duration}
-                <span className="mx-2 text-border">·</span>
-                {exp.location}
-              </p>
+              {(exp.duration || exp.location) && (
+                <p className="mt-1 font-mono text-xs text-muted">
+                  {exp.duration}
+                  {exp.duration && exp.location && (
+                    <span className="mx-2 text-border">·</span>
+                  )}
+                  {exp.location}
+                </p>
+              )}
             </div>
           </div>
 
-          <ul className="mt-5 space-y-2.5 pl-0 md:pl-[3.75rem]">
-            {exp.highlights.map((item, i) => (
-              <motion.li
-                key={item}
-                initial={{ opacity: 0, x: -12 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-5%" }}
-                transition={{
-                  duration: 0.4,
-                  delay: 0.04 * i + index * 0.02,
-                  ease: easeOut,
-                }}
-                className="flex gap-3 text-sm leading-relaxed text-muted"
-              >
-                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                {item}
-              </motion.li>
-            ))}
-          </ul>
+          {exp.highlights.length > 0 && (
+            <ul className="mt-5 space-y-2.5 pl-0 md:pl-[3.75rem]">
+              {exp.highlights.map((item, i) => (
+                <motion.li
+                  key={item}
+                  initial={{ opacity: 0, x: -12 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-5%" }}
+                  transition={{
+                    duration: 0.4,
+                    delay: 0.04 * i + index * 0.02,
+                    ease: easeOut,
+                  }}
+                  className="flex gap-3 text-sm leading-relaxed text-muted"
+                >
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                  {item}
+                </motion.li>
+              ))}
+            </ul>
+          )}
         </div>
       </motion.article>
     </StaggerItem>
@@ -178,7 +188,7 @@ export function ExperienceSection() {
         <SectionHeading
           eyebrow="02 — Experience"
           title="Where I&apos;ve worked"
-          description="Internships, co-founding a startup, and roles across business analysis and product design."
+          description="Business systems analysis at TD and an upcoming data analyst role at RBC."
           id="experience-heading"
         />
 

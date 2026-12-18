@@ -17,9 +17,9 @@ export function Contact() {
     >
       <div className="mx-auto max-w-content text-center">
         <SectionHeading
-          eyebrow="06 — Contact"
-          title="Let's build something"
-          description="Open to internships, collaborations, and conversations about code. The fastest way to reach me is email."
+          eyebrow="07 — Contact"
+          title="Let's connect"
+          description="I'd love to talk about data, analytics, or a good game. The fastest way to reach me is email."
           id="contact-heading"
         />
 
