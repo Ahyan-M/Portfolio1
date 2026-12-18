@@ -137,30 +137,47 @@ function PhotoDump() {
   );
 }
 
-function SpotifyCard() {
+function SpotifySection() {
   return (
-    <div className="mt-12 max-w-[360px]">
-      <div className="mb-3 flex items-center justify-between gap-4 px-1">
-        <p className="eyebrow">On repeat</p>
-        <a
-          href={spotifyPlaylistUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-mono text-[0.62rem] uppercase tracking-wider text-muted underline decoration-border underline-offset-4 transition-colors hover:text-accent"
-        >
-          Open in Spotify ↗
-        </a>
+    <section
+      aria-labelledby="spotify-heading"
+      className="mt-24 border-t border-border pt-12 md:mt-28 md:pt-16"
+    >
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-16">
+        <div className="max-w-md">
+          <p className="eyebrow">On repeat</p>
+          <h3
+            id="spotify-heading"
+            className="mt-4 font-display text-4xl italic leading-tight text-ink md:text-5xl"
+          >
+            A little soundtrack
+          </h3>
+          <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">
+            A few of my favourite tracks, all in one place.
+          </p>
+          <a
+            href={spotifyPlaylistUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex font-mono text-xs uppercase tracking-wider text-muted underline decoration-border underline-offset-4 transition-colors hover:text-accent"
+          >
+            Open full playlist on Spotify ↗
+          </a>
+        </div>
+
+        <div className="overflow-hidden rounded-[1.25rem] border border-border/70 shadow-sm">
+          <iframe
+            title="Ahyan's Spotify playlist"
+            src={spotifyPlaylistEmbedUrl}
+            width="100%"
+            height="560"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            className="block h-[560px] w-full border-0"
+          />
+        </div>
       </div>
-      <iframe
-        title="Ahyan's Spotify playlist"
-        src={spotifyPlaylistEmbedUrl}
-        width="100%"
-        height="192"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy"
-        className="block w-full rounded-[1.25rem] shadow-sm"
-      />
-    </div>
+    </section>
   );
 }
 
@@ -188,16 +205,14 @@ export function About() {
                 “Always up for a game, a new challenge, and a good conversation.”
               </p>
             </Reveal>
-
-            <Reveal delay={0.18}>
-              <SpotifyCard />
-            </Reveal>
           </div>
 
           <Reveal delay={0.12} y={24}>
             <PhotoDump />
           </Reveal>
         </div>
+
+        <SpotifySection />
       </div>
     </section>
   );
