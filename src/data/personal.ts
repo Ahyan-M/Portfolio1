@@ -41,4 +41,4 @@ export const photoDumpSets: PhotoDumpSet[] = [
 
 export const spotifyPlaylistId = "2HJoWmMMY9qMUjcjAK0tcQ";
 export const spotifyPlaylistUrl = `https://open.spotify.com/playlist/${spotifyPlaylistId}`;
-export const spotifyPlaylistEmbedUrl = `https://open.spotify.com/embed/playlist/${spotifyPlaylistId}?utm_source=generator`;
+export const spotifyPlaylistEmbedUrl = `https://open.spotify.com/embed/playlist/${spotifyPlaylistId}?utm_source=generator&theme=0`;

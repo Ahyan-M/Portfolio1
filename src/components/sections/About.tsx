@@ -139,26 +139,27 @@ function PhotoDump() {
 
 function SpotifyCard() {
   return (
-    <div className="mt-12 max-w-[320px] rounded-[1.5rem] border border-border bg-[#f0eeea] p-3">
-      <iframe
-        title="Ahyan's Spotify playlist"
-        src={spotifyPlaylistEmbedUrl}
-        width="100%"
-        height="352"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy"
-        className="block rounded-[1.1rem]"
-      />
-      <div className="px-2 pb-1 pt-3 text-right">
+    <div className="mt-12 max-w-[360px]">
+      <div className="mb-3 flex items-center justify-between gap-4 px-1">
+        <p className="eyebrow">On repeat</p>
         <a
           href={spotifyPlaylistUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="font-mono text-[0.62rem] uppercase tracking-wider text-muted underline decoration-border underline-offset-4 transition-colors hover:text-accent"
         >
-          Open playlist in Spotify
+          Open in Spotify ↗
         </a>
       </div>
+      <iframe
+        title="Ahyan's Spotify playlist"
+        src={spotifyPlaylistEmbedUrl}
+        width="100%"
+        height="192"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        className="block w-full rounded-[1.25rem] shadow-sm"
+      />
     </div>
   );
 }

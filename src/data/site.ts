@@ -21,8 +21,6 @@ export const navLinks = [
 ];
 
 export const marqueeKeywords = [
-  "Business systems analysis",
-  "Business requirements",
   "Python",
   "SQL",
   "Power BI",
@@ -31,7 +29,6 @@ export const marqueeKeywords = [
   "Jira",
   "Confluence",
   "pandas",
-  "ETL",
   "Machine learning",
 ];
 
