@@ -26,27 +26,35 @@ function PhotoDump() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-[360px]">
-      <div className="flex items-center justify-between">
-        <p className="eyebrow">Photo dump</p>
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-[0.65rem] text-muted">
-            {String(activeSetIndex + 1).padStart(2, "0")} /{" "}
-            {String(photoDumpSets.length).padStart(2, "0")}
-          </span>
-          <button
-            type="button"
-            onClick={showNextSet}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-lg text-ink transition-colors hover:border-accent hover:text-accent"
-            aria-label="Shuffle to the next three photos"
-          >
-            ↻
-          </button>
+    <div className="mx-auto w-full max-w-[520px]">
+      <div className="mb-5">
+        <div className="flex items-center justify-between">
+          <p className="eyebrow">Photo dump</p>
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-[0.65rem] text-muted">
+              {String(activeSetIndex + 1).padStart(2, "0")} /{" "}
+              {String(photoDumpSets.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              onClick={showNextSet}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-lg text-ink transition-colors hover:border-accent hover:text-accent"
+              aria-label="Shuffle to the next three photos"
+            >
+              ↻
+            </button>
+          </div>
         </div>
+        <h3 className="mt-3 font-display text-3xl italic leading-tight text-ink md:text-4xl">
+          Off the clock
+        </h3>
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
+          A few moments away from work, from game days to everything in between.
+        </p>
       </div>
 
       <div
-        className="relative mt-4 h-[310px] w-full"
+        className="relative h-[390px] w-full md:h-[460px]"
         role="group"
         aria-label={`Photo dump set ${activeSetIndex + 1} of ${photoDumpSets.length}`}
       >
@@ -76,7 +84,7 @@ function PhotoDump() {
                   style={{
                     left: `${photo.left}%`,
                     top: `${photo.top}px`,
-                    width: "44%",
+                    width: "56%",
                     zIndex: isFront ? 20 : index + 1,
                   }}
                   initial={{
@@ -107,7 +115,7 @@ function PhotoDump() {
                       alt={photo.alt}
                       width={photo.width}
                       height={photo.height}
-                      sizes="(max-width: 768px) 42vw, 160px"
+                      sizes="(max-width: 768px) 54vw, 280px"
                       className="block h-auto w-full object-contain"
                     />
                   ) : (
@@ -141,42 +149,37 @@ function SpotifySection() {
   return (
     <section
       aria-labelledby="spotify-heading"
-      className="mt-24 border-t border-border pt-12 md:mt-28 md:pt-16"
+      className="mt-14 border-t border-border pt-8 md:mt-16 md:pt-10"
     >
-      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-16">
-        <div className="max-w-md">
-          <p className="eyebrow">On repeat</p>
-          <h3
-            id="spotify-heading"
-            className="mt-4 font-display text-4xl italic leading-tight text-ink md:text-5xl"
-          >
-            A little soundtrack
-          </h3>
-          <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">
-            A few of my favourite tracks, all in one place.
-          </p>
-          <a
-            href={spotifyPlaylistUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex font-mono text-xs uppercase tracking-wider text-muted underline decoration-border underline-offset-4 transition-colors hover:text-accent"
-          >
-            Open full playlist on Spotify ↗
-          </a>
-        </div>
-
-        <div className="overflow-hidden rounded-[1.25rem] border border-border/70 shadow-sm">
-          <iframe
-            title="Ahyan's Spotify playlist"
-            src={spotifyPlaylistEmbedUrl}
-            width="100%"
-            height="560"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"
-            className="block h-[560px] w-full border-0"
-          />
-        </div>
+      <p className="eyebrow">On repeat</p>
+      <h3
+        id="spotify-heading"
+        className="mt-3 font-display text-3xl italic leading-tight text-ink md:text-4xl"
+      >
+        A little soundtrack
+      </h3>
+      <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
+        A few of my favourite tracks, all in one place.
+      </p>
+      <div className="mt-6 overflow-hidden rounded-[1.25rem] border border-border/70 shadow-sm">
+        <iframe
+          title="Ahyan's Spotify playlist"
+          src={spotifyPlaylistEmbedUrl}
+          width="100%"
+          height="560"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          className="block h-[560px] w-full border-0"
+        />
       </div>
+      <a
+        href={spotifyPlaylistUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 inline-flex font-mono text-xs uppercase tracking-wider text-muted underline decoration-border underline-offset-4 transition-colors hover:text-accent"
+      >
+        Open full playlist on Spotify ↗
+      </a>
     </section>
   );
 }
@@ -195,7 +198,7 @@ export function About() {
           id="about-heading"
         />
 
-        <div className="mt-14 grid items-center gap-14 lg:grid-cols-[1fr_0.85fr] lg:gap-20">
+        <div className="mt-14 grid items-start gap-14 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-10 lg:gap-16">
           <div>
             <Reveal delay={0.1}>
               <p className="max-w-xl text-lg leading-relaxed text-muted">
@@ -205,14 +208,13 @@ export function About() {
                 “Always up for a game, a new challenge, and a good conversation.”
               </p>
             </Reveal>
+            <SpotifySection />
           </div>
 
           <Reveal delay={0.12} y={24}>
             <PhotoDump />
           </Reveal>
         </div>
-
-        <SpotifySection />
       </div>
     </section>
   );
