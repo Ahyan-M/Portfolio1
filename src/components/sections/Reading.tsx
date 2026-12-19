@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { readingBooks } from "@/data/reading";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -16,38 +17,34 @@ export function Reading() {
           id="reading-heading"
         />
 
-        <div className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-4 sm:gap-x-8">
-          {readingBooks.map((book, index) => (
-            <article key={book.id} className="group">
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          {readingBooks.map((book) => (
+            <article
+              key={book.id}
+              className="group flex gap-5 rounded-2xl border border-border/70 bg-surface p-4 shadow-[0_8px_24px_rgba(0,0,0,0.07)] transition-transform duration-300 ease-out hover:-translate-y-1 sm:gap-6 sm:p-5"
+            >
               <div
-                className="relative aspect-[3/4] overflow-hidden rounded-sm border border-border/70 p-3 shadow-[0_10px_25px_rgba(0,0,0,0.12)] transition-transform duration-300 ease-out group-hover:-translate-y-1 sm:p-5"
-                style={{ backgroundColor: book.cover, color: book.ink }}
+                className="relative aspect-[2/3] w-28 shrink-0 self-start overflow-hidden rounded-sm bg-white shadow-[0_8px_18px_rgba(0,0,0,0.18)] sm:w-36"
               >
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-2 border border-current/20 sm:inset-3"
+                <Image
+                  src={book.image}
+                  alt={book.alt}
+                  fill
+                  sizes="(max-width: 640px) 112px, 144px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <div className="relative flex h-full flex-col items-center justify-between py-3 text-center sm:py-5">
-                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.18em] opacity-70">
-                    Reading · {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-xl italic leading-tight sm:text-2xl">
-                      {book.title}
-                    </h3>
-                    <p className="mt-3 font-mono text-[0.6rem] uppercase tracking-[0.14em] opacity-75">
-                      {book.author}
-                    </p>
-                  </div>
-                  <span
-                    aria-hidden
-                    className="h-px w-8 bg-current opacity-50"
-                  />
-                </div>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                {book.note}
-              </p>
+              <div className="min-w-0 py-1">
+                <h3 className="font-display text-xl leading-tight text-ink sm:text-2xl">
+                  {book.title}
+                </h3>
+                <p className="mt-1 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-accent">
+                  {book.author}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {book.note}
+                </p>
+              </div>
             </article>
           ))}
         </div>
