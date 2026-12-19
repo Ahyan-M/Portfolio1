@@ -7,10 +7,10 @@ export type Certificate = {
 
 export const certificates: Certificate[] = [
   {
-    id: "intro-ai",
-    title: "Introduction to Artificial Intelligence",
-    issuer: "LinkedIn Learning",
-    image: "/certificates/intro-ai.png",
+    id: "pandas",
+    title: "Data Manipulation with pandas",
+    issuer: "DataCamp",
+    image: "/certificates/pandas.png",
   },
   {
     id: "data-engineering",
@@ -25,10 +25,10 @@ export const certificates: Certificate[] = [
     image: "/certificates/data-analytics.png",
   },
   {
-    id: "pandas",
-    title: "Data Manipulation with pandas",
-    issuer: "DataCamp",
-    image: "/certificates/pandas.png",
+    id: "intro-ai",
+    title: "Introduction to Artificial Intelligence",
+    issuer: "LinkedIn Learning",
+    image: "/certificates/intro-ai.png",
   },
   {
     id: "python-toolbox",
