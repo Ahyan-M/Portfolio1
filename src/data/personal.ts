@@ -2,67 +2,39 @@ export type PhotoDumpPhoto = {
   id: string;
   image: string;
   alt: string;
-  width: number;
-  height: number;
-  color: string;
-  rotation: number;
+  caption: string;
 };
 
-// Add images under public/photos and set each image, alt, width, and height from the original photo.
 export const photoDumpPhotos: PhotoDumpPhoto[] = [
   {
-    id: "photo-01",
-    image: "",
-    alt: "",
-    width: 640,
-    height: 800,
-    color: "#cfd9c3",
-    rotation: -3.6,
+    id: "chess",
+    image: "/photos/chess.jpeg",
+    alt: "A chessboard set up for a game",
+    caption: "A game of chess",
   },
   {
-    id: "photo-02",
-    image: "",
-    alt: "",
-    width: 640,
-    height: 800,
-    color: "#ead3b6",
-    rotation: 2.8,
+    id: "raptors",
+    image: "/photos/raptors.jpeg",
+    alt: "The Toronto Raptors court during a game",
+    caption: "Raptors night",
   },
   {
-    id: "photo-03",
-    image: "",
-    alt: "",
-    width: 640,
-    height: 800,
-    color: "#bfcbb2",
-    rotation: -1.6,
+    id: "cn-tower",
+    image: "/photos/cn-tower.jpeg",
+    alt: "The CN Tower at dusk in downtown Toronto",
+    caption: "Toronto at dusk",
   },
   {
-    id: "photo-04",
-    image: "",
-    alt: "",
-    width: 640,
-    height: 800,
-    color: "#e8cbb9",
-    rotation: 3.4,
+    id: "golf",
+    image: "/photos/golf.jpeg",
+    alt: "A quiet day out on a golf course",
+    caption: "Out on the course",
   },
   {
-    id: "photo-05",
-    image: "",
-    alt: "",
-    width: 640,
-    height: 800,
-    color: "#d7b6a6",
-    rotation: -2.7,
-  },
-  {
-    id: "photo-06",
-    image: "",
-    alt: "",
-    width: 640,
-    height: 800,
-    color: "#bfd8d5",
-    rotation: 1.3,
+    id: "reading",
+    image: "/photos/reading.jpeg",
+    alt: "A book open beside a laptop",
+    caption: "A slower moment",
   },
 ];
 

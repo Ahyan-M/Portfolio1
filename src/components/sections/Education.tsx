@@ -5,7 +5,7 @@ export function Education() {
   return (
     <section
       id="education"
-      className="bg-surface section-padding"
+      className="bg-surface px-6 pb-16 pt-0 md:px-10 md:pb-20 md:pt-4 lg:px-16"
       aria-labelledby="education-heading"
     >
       <div className="mx-auto max-w-content">

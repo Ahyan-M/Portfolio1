@@ -188,7 +188,7 @@ export function ExperienceSection() {
         <SectionHeading
           eyebrow="02 — Experience"
           title="Where I&apos;ve worked"
-          description="Business systems analysis at TD and an upcoming data analyst role at RBC."
+          description="Data analysis at RBC, business systems at TD, and product design at Vosyn."
           id="experience-heading"
         />
 

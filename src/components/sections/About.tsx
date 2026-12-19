@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { aboutBio } from "@/data/site";
@@ -14,36 +14,49 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 function PhotoDump() {
-  const [frontPhotoId, setFrontPhotoId] = useState("photo-01");
+  const [frontPhotoId, setFrontPhotoId] = useState("chess");
+  const [selectedPhotoId, setSelectedPhotoId] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const reduced = usePrefersReducedMotion();
+  const selectedPhoto = photoDumpPhotos.find(
+    (photo) => photo.id === selectedPhotoId,
+  );
   const gridPlacement = [
-    "col-span-2 md:col-span-2 md:row-span-2",
-    "md:col-start-3 md:row-start-1 md:translate-y-5",
-    "md:col-start-3 md:row-start-2",
-    "md:col-start-1 md:row-start-3",
-    "md:col-start-2 md:row-start-3 md:translate-y-5",
-    "md:col-start-3 md:row-start-3",
+    "col-span-4 row-span-4",
+    "col-span-4 col-start-5 row-span-2",
+    "col-span-2 col-start-5 row-span-2 row-start-3",
+    "col-span-2 col-start-7 row-start-3",
+    "col-span-2 col-start-7 row-start-4",
   ];
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+
+    if (!dialog) return;
+
+    if (selectedPhoto && !dialog.open) {
+      dialog.showModal();
+    } else if (!selectedPhoto && dialog.open) {
+      dialog.close();
+    }
+  }, [selectedPhoto]);
 
   return (
     <section aria-labelledby="photo-dump-heading" className="flex h-full flex-col">
       <div>
-        <p className="eyebrow">Photo dump · 6 moments</p>
+        <p className="eyebrow">Photo dump · 5 moments</p>
         <h3
           id="photo-dump-heading"
-          className="mt-3 font-display text-3xl italic leading-tight text-ink md:text-4xl"
+          className="mt-2 font-display text-2xl italic leading-tight text-ink md:text-3xl"
         >
           Off the clock
         </h3>
-        <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
-          A few moments away from work, from game days to everything in between.
-        </p>
       </div>
 
       <div
-        className="mt-8 grid grid-cols-2 items-start gap-x-5 gap-y-10 md:grid-cols-3 md:gap-x-8 md:gap-y-12"
+        className="mt-5 grid aspect-[5/4] grid-cols-8 grid-rows-4 gap-2 md:gap-3"
         role="group"
-        aria-label="Six personal photo placeholders"
+        aria-label="Five personal photos"
       >
         {photoDumpPhotos.map((photo, index) => {
           const isFront = photo.id === frontPhotoId;
@@ -52,70 +65,84 @@ function PhotoDump() {
             <motion.button
               key={photo.id}
               type="button"
-              onClick={() => setFrontPhotoId(photo.id)}
-              aria-label={
-                isFront
-                  ? `Photo ${index + 1}`
-                  : `Bring photo ${index + 1} forward`
-              }
-              className={`relative mx-auto flex w-full flex-col rounded-sm border border-white bg-white p-3 pb-10 text-left shadow-[0_10px_25px_rgba(0,0,0,0.15),0_2px_6px_rgba(0,0,0,0.08)] focus-visible:z-20 ${gridPlacement[index] ?? ""}`}
+              onClick={() => {
+                setFrontPhotoId(photo.id);
+                setSelectedPhotoId(photo.id);
+              }}
+              aria-label={`Enlarge photo: ${photo.caption}`}
+              className={`relative h-full w-full overflow-hidden rounded-sm border-[5px] border-white bg-white p-0 text-left shadow-[0_10px_25px_rgba(0,0,0,0.15),0_2px_6px_rgba(0,0,0,0.08)] focus-visible:z-20 ${gridPlacement[index] ?? ""}`}
               style={{ zIndex: isFront ? 10 : 1 }}
               initial={{
                 opacity: 1,
-                y: reduced ? 0 : 8,
-                rotate: photo.rotation - (reduced ? 0 : 2),
+                y: reduced ? 0 : 6,
               }}
               animate={{
                 opacity: 1,
                 y: isFront ? -2 : 0,
-                rotate: photo.rotation,
-                scale: isFront ? 1.025 : 1,
+                scale: isFront ? 1.02 : 1,
               }}
               whileHover={
-                reduced ? undefined : { rotate: 0, scale: 1.05, y: -8 }
+                reduced ? undefined : { scale: 1.04, y: -5 }
               }
               transition={{
                 duration: reduced ? 0 : 0.3,
-                delay: reduced ? 0 : index * 0.035,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
-              {photo.image ? (
-                <Image
-                  src={photo.image}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  sizes="(max-width: 768px) 92vw, 40vw"
-                  className="block h-auto w-full object-contain"
-                />
-              ) : (
-                <div
-                  className="flex w-full items-center justify-center font-mono text-[0.6rem] uppercase tracking-[0.18em] text-ink/55"
-                  style={{
-                    aspectRatio: `${photo.width} / ${photo.height}`,
-                    backgroundColor: photo.color,
-                  }}
-                >
-                  Photo {String(index + 1).padStart(2, "0")}
-                </div>
-              )}
-              {index === 0 || index === 4 ? (
-                <span
-                  aria-hidden
-                  className="absolute -top-2 left-1/2 z-10 h-5 w-14 -translate-x-1/2 rotate-[-4deg] bg-accent/20"
-                />
-              ) : null}
+              <Image
+                src={photo.image}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 768px) 50vw, 20vw"
+                className="object-cover"
+              />
               <span
-                className="absolute bottom-2 left-2 right-2 text-center font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted"
-                aria-hidden
+                className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-1 pb-1 pt-5 text-center font-mono text-[0.65rem] uppercase leading-tight tracking-[0.08em] text-white md:text-xs"
               >
-                A moment
+                {photo.caption}
               </span>
             </motion.button>
           );
         })}
       </div>
+      <dialog
+        ref={dialogRef}
+        aria-label={selectedPhoto ? `Photo: ${selectedPhoto.caption}` : undefined}
+        onCancel={() => setSelectedPhotoId(null)}
+        onClose={() => setSelectedPhotoId(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            setSelectedPhotoId(null);
+          }
+        }}
+        className="fixed inset-0 m-0 h-dvh w-screen max-h-none max-w-none bg-transparent p-4 backdrop:bg-black/80"
+      >
+        {selectedPhoto ? (
+          <div className="flex h-full w-full items-center justify-center">
+            <figure className="relative flex h-full max-h-[85vh] w-full max-w-5xl flex-col items-center justify-center">
+              <div className="relative min-h-0 w-full flex-1">
+                <Image
+                  src={selectedPhoto.image}
+                  alt={selectedPhoto.alt}
+                  fill
+                  sizes="90vw"
+                  className="object-contain"
+                />
+              </div>
+              <figcaption className="mt-3 font-mono text-xs uppercase tracking-[0.15em] text-white">
+                {selectedPhoto.caption}
+              </figcaption>
+            </figure>
+            <button
+              type="button"
+              onClick={() => setSelectedPhotoId(null)}
+              className="absolute right-6 top-6 rounded-full bg-white px-4 py-2 font-mono text-xs uppercase tracking-[0.15em] text-ink shadow-lg transition-colors hover:bg-accent hover:text-white"
+            >
+              Close
+            </button>
+          </div>
+        ) : null}
+      </dialog>
     </section>
   );
 }
@@ -129,22 +156,19 @@ function SpotifySection() {
       <p className="eyebrow">On repeat</p>
       <h3
         id="spotify-heading"
-        className="mt-3 font-display text-3xl italic leading-tight text-ink md:text-4xl"
+        className="mt-2 font-display text-2xl italic leading-tight text-ink md:text-3xl"
       >
         A little soundtrack
       </h3>
-      <p className="mt-3 max-w-sm text-base leading-relaxed text-muted">
-        A few of my favourite tracks, all in one place.
-      </p>
-      <div className="mt-6 overflow-hidden rounded-[1.5rem] border border-border/70 shadow-[0_10px_25px_rgba(0,0,0,0.15)]">
+      <div className="mt-5 overflow-hidden rounded-[1.5rem] border border-border/70 shadow-[0_10px_25px_rgba(0,0,0,0.15)]">
         <iframe
           title="Ahyan's Spotify playlist"
           src={spotifyPlaylistEmbedUrl}
           width="100%"
-          height="520"
+          height="480"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           loading="lazy"
-          className="block h-[520px] w-full border-0"
+          className="block h-[480px] w-full border-0"
         />
       </div>
       <a
@@ -177,12 +201,9 @@ export function About() {
           <p className="max-w-2xl text-lg leading-relaxed text-muted">
             {aboutBio}
           </p>
-          <p className="mt-5 font-display text-2xl italic leading-snug text-ink md:text-3xl">
-            “Always up for a game, a new challenge, and a good conversation.”
-          </p>
         </Reveal>
 
-        <div className="mt-10 grid items-stretch gap-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10 lg:gap-14">
+        <div className="mt-12 grid items-stretch gap-14 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-10 lg:gap-14">
           <SpotifySection />
           <PhotoDump />
         </div>
