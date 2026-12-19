@@ -38,10 +38,10 @@ export const experiences: Experience[] = [
     logoAlt: "TD Bank logo",
     logoBg: "#008a00",
     highlights: [
-      "Supported business systems analysis for TD's credit platform, collaborating across requirements, testing, and production.",
-      "Gathered, analyzed, and documented business and technology requirements, translating needs into functional requirements and acceptance criteria.",
-      "Conducted user research and usability testing to inform and iterate on wireframes and prototypes.",
-      "Contributed to a design system and style guide to maintain consistency across platforms.",
+      "Participated in Agile ceremonies and collaborated with software engineers, product owners, and quality engineers to support end-to-end delivery for TD's credit platform, from requirements through testing and production.",
+      "Collaborated with business and technology stakeholders to gather, analyze, and document business requirements, translating needs into clear functional requirements and acceptance criteria.",
+      "Used SQL and Excel to pull and analyze project metrics, including requirement status and open items, and summarized findings to support planning and prioritize blockers.",
+      "Created and maintained Jira tickets and Confluence pages for requirements and project tasks, keeping status, decisions, and open questions current for 20 team members across product, technology, and security.",
     ],
   },
   {
