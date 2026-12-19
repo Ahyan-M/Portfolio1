@@ -8,6 +8,7 @@ const sectionIds = [
   "skills",
   "projects",
   "certificates",
+  "reading",
   "contact",
 ];
 

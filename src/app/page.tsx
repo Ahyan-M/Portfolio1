@@ -6,6 +6,7 @@ import { Education } from "@/components/sections/Education";
 import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
 import { Certificates } from "@/components/sections/Certificates";
+import { Reading } from "@/components/sections/Reading";
 import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
@@ -19,6 +20,7 @@ export default function Home() {
       <Skills />
       <Projects />
       <Certificates />
+      <Reading />
       <Contact />
     </>
   );
