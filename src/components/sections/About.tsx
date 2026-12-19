@@ -26,7 +26,7 @@ function PhotoDump() {
   ];
 
   return (
-    <section aria-labelledby="photo-dump-heading" className="mt-20">
+    <section aria-labelledby="photo-dump-heading" className="flex h-full flex-col">
       <div>
         <p className="eyebrow">Photo dump · 6 moments</p>
         <h3
@@ -107,10 +107,10 @@ function PhotoDump() {
                 />
               ) : null}
               <span
-                className="absolute bottom-2 left-2 right-2 text-center font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted"
+                className="absolute bottom-2 left-2 right-2 text-center font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted"
                 aria-hidden
               >
-                A little moment
+                A moment
               </span>
             </motion.button>
           );
@@ -124,29 +124,19 @@ function SpotifySection() {
   return (
     <section
       aria-labelledby="spotify-heading"
-      className="mt-10 grid items-center gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-12"
+      className="flex h-full flex-col"
     >
-      <div>
-        <p className="eyebrow">On repeat</p>
-        <h3
-          id="spotify-heading"
-          className="mt-3 font-display text-3xl italic leading-tight text-ink md:text-4xl"
-        >
-          A little soundtrack
-        </h3>
-        <p className="mt-3 max-w-sm text-base leading-relaxed text-muted">
-          A few of my favourite tracks, all in one place.
-        </p>
-        <a
-          href={spotifyPlaylistUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-flex font-mono text-xs uppercase tracking-[0.18em] text-accent underline decoration-accent/50 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
-        >
-          Open full playlist on Spotify ↗
-        </a>
-      </div>
-      <div className="overflow-hidden rounded-[1.5rem] border border-border/70 shadow-[0_10px_25px_rgba(0,0,0,0.15)]">
+      <p className="eyebrow">On repeat</p>
+      <h3
+        id="spotify-heading"
+        className="mt-3 font-display text-3xl italic leading-tight text-ink md:text-4xl"
+      >
+        A little soundtrack
+      </h3>
+      <p className="mt-3 max-w-sm text-base leading-relaxed text-muted">
+        A few of my favourite tracks, all in one place.
+      </p>
+      <div className="mt-6 overflow-hidden rounded-[1.5rem] border border-border/70 shadow-[0_10px_25px_rgba(0,0,0,0.15)]">
         <iframe
           title="Ahyan's Spotify playlist"
           src={spotifyPlaylistEmbedUrl}
@@ -157,6 +147,14 @@ function SpotifySection() {
           className="block h-[520px] w-full border-0"
         />
       </div>
+      <a
+        href={spotifyPlaylistUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 inline-flex font-mono text-xs uppercase tracking-[0.18em] text-accent underline decoration-accent/50 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+      >
+        Open full playlist on Spotify ↗
+      </a>
     </section>
   );
 }
@@ -184,8 +182,10 @@ export function About() {
           </p>
         </Reveal>
 
-        <SpotifySection />
-        <PhotoDump />
+        <div className="mt-10 grid items-stretch gap-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10 lg:gap-14">
+          <SpotifySection />
+          <PhotoDump />
+        </div>
       </div>
     </section>
   );
