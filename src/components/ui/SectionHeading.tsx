@@ -9,6 +9,7 @@ type SectionHeadingProps = {
   title: string;
   description?: string;
   id?: string;
+  align?: "left" | "center";
 };
 
 export function SectionHeading({
@@ -16,6 +17,7 @@ export function SectionHeading({
   title,
   description,
   id,
+  align = "left",
 }: SectionHeadingProps) {
   return (
     <Reveal>
@@ -27,14 +29,22 @@ export function SectionHeading({
         {title}
       </h2>
       <motion.div
-        className="mt-4 h-px max-w-[120px] origin-left bg-accent"
+        className={`mt-4 h-px max-w-[120px] bg-accent ${
+          align === "center" ? "mx-auto origin-center" : "origin-left"
+        }`}
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.2, ease: easeOut }}
       />
       {description && (
-        <p className="mt-4 max-w-2xl text-muted">{description}</p>
+        <p
+          className={`mt-4 max-w-2xl text-muted ${
+            align === "center" ? "mx-auto" : ""
+          }`}
+        >
+          {description}
+        </p>
       )}
     </Reveal>
   );

@@ -21,6 +21,7 @@ export function Contact() {
           title="Let's connect"
           description="I'd love to talk about data, analytics, or a good game. The fastest way to reach me is email."
           id="contact-heading"
+          align="center"
         />
 
         <Reveal delay={0.1}>
